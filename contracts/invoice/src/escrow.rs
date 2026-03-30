@@ -1,4 +1,8 @@
-use soroban_sdk::{panic_with_error, token, Address, Env, String};
+use soroban_sdk::{panic_with_error, token as token_mod, Address, Env, String};
+
+pub fn transfer_tokens(env: &Env, token: &Address, from: &Address, to: &Address, amount: i128) {
+    token_mod::Client::new(env, token).transfer(from, to, &amount);
+}
 
 use crate::constants::*;
 use crate::storage::{self, ContractError, InvoiceStatus};
@@ -65,8 +69,7 @@ pub fn fund_invoice(env: &Env, invoice_id: u64, token_address: Address) -> Resul
         panic_with_error!(env, ContractError::TokenMismatch);
     }
 
-    let token_client = token::Client::new(env, &invoice.token);
-    token_client.transfer(&invoice.client, &env.current_contract_address(), &invoice.amount);
+    transfer_tokens(env, &invoice.token, &invoice.client, &env.current_contract_address(), invoice.amount);
 
     storage::update_invoice_status(env, invoice_id, InvoiceStatus::Funded);
     events::invoice_funded(env, invoice_id, &invoice.client, invoice.amount);
@@ -126,8 +129,7 @@ pub fn release_payment(env: &Env, invoice_id: u64) -> Result<(), ContractError> 
         panic_with_error!(env, ContractError::InvalidInvoiceStatus);
     }
 
-    let token_client = token::Client::new(env, &invoice.token);
-    token_client.transfer(&env.current_contract_address(), &invoice.freelancer, &invoice.amount);
+    transfer_tokens(env, &invoice.token, &env.current_contract_address(), &invoice.freelancer, invoice.amount);
 
     invoice.status = InvoiceStatus::Completed;
     storage::save_invoice(env, &invoice);
