@@ -1,0 +1,45 @@
+name: Create Milestones
+
+on:
+  workflow_dispatch:
+
+jobs:
+  create-milestones:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const milestones = [
+              {
+                title: "v0.1.0",
+                description: "Core escrow functions: create, fund, deliver, approve, release",
+                due_on: "2025-06-30T00:00:00Z",
+              },
+              {
+                title: "v0.2.0",
+                description: "Disputes and cancellation workflow",
+                due_on: "2025-09-30T00:00:00Z",
+              },
+            ];
+
+            const existing = await github.rest.issues.listMilestones({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "all",
+            });
+            const existingTitles = existing.data.map((m) => m.title);
+
+            for (const ms of milestones) {
+              if (existingTitles.includes(ms.title)) {
+                console.log(`Milestone "${ms.title}" already exists, skipping.`);
+                continue;
+              }
+              const created = await github.rest.issues.createMilestone({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                ...ms,
+              });
+              console.log(`Created milestone "${ms.title}" (id: ${created.data.number})`);
+            }
