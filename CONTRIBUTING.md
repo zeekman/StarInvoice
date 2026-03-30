@@ -88,6 +88,8 @@ Feel free to browse all open issues labeled **`good first issue`** or **`help wa
 
 We welcome contributions of all kinds — code, documentation, design, testing, and ideas!
 
+All contributors are recognized in [CONTRIBUTORS.md](./CONTRIBUTORS.md).
+
 
 ## Questions & Community Discussions
 
