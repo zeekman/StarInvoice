@@ -4,6 +4,7 @@ pub fn transfer_tokens(env: &Env, token: &Address, from: &Address, to: &Address,
     token_mod::Client::new(env, token).transfer(from, to, &amount);
 }
 
+#[allow(clippy::wildcard_imports)] // constants module is a flat list of pub consts
 use crate::constants::*;
 use crate::storage::{self, ContractError, InvoiceStatus};
 use crate::{events, validate_transition, Invoice};
@@ -32,7 +33,7 @@ pub fn create_invoice(
         panic_with_error!(env, ContractError::InvalidParties);
     }
 
-    if description.len() > MAX_DESCRIPTION_LEN.try_into().unwrap() {
+    if description.len() > MAX_DESCRIPTION_LEN {
         panic_with_error!(env, ContractError::DescriptionTooLong);
     }
 
@@ -148,5 +149,23 @@ pub fn dispute_invoice(env: &Env, invoice_id: u64) -> Result<(), ContractError> 
 
     storage::update_invoice_status(env, invoice_id, InvoiceStatus::Disputed);
     events::invoice_disputed(env, invoice_id, &invoice.client);
+    Ok(())
+}
+
+pub fn resolve_dispute(env: &Env, invoice_id: u64, winner: Address) -> Result<(), ContractError> {
+    let admin = storage::get_admin(env)?;
+    admin.require_auth();
+
+    let mut invoice = storage::get_invoice(env, invoice_id)?;
+
+    if invoice.status != InvoiceStatus::Disputed {
+        panic_with_error!(env, ContractError::InvalidInvoiceStatus);
+    }
+
+    let token_client = token::Client::new(env, &invoice.token);
+    token_client.transfer(&env.current_contract_address(), &winner, &invoice.amount);
+
+    invoice.status = InvoiceStatus::Completed;
+    storage::save_invoice(env, &invoice);
     Ok(())
 }

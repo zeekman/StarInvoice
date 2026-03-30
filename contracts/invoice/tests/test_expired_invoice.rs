@@ -1,6 +1,6 @@
 #[cfg(test)]
 mod tests {
-    use soroban_sdk::{testutils::Address as _, token, Address, Env, String};
+    use soroban_sdk::{testutils::{Address as _, Ledger}, token, Address, Env, String};
     use star_invoice::{ContractError, InvoiceContract, InvoiceContractClient};
 
     fn setup(env: &Env) -> (Address, Address, Address, i128) {
@@ -36,6 +36,7 @@ mod tests {
             &past_deadline,
             &String::from_str(&env, "Expired Invoice"),
             &String::from_str(&env, "This invoice has a past deadline"),
+            &String::from_str(&env, ""),
         );
 
         let result = c.try_fund_invoice(&invoice_id, &token);
@@ -62,6 +63,7 @@ mod tests {
             &future_deadline,
             &String::from_str(&env, "Valid Invoice"),
             &String::from_str(&env, "This invoice has a future deadline"),
+            &String::from_str(&env, ""),
         );
 
         let result = c.try_fund_invoice(&invoice_id, &token);

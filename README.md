@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/logo.svg" alt="StarInvoice logo" width="320"/>
+</p>
+
 # StarInvoice
 
 An invoice-based escrow protocol for freelancers, built on [Stellar](https://stellar.org) using [Soroban](https://soroban.stellar.org) smart contracts.
@@ -269,6 +273,30 @@ StarInvoice is evolving to become a robust, community-driven invoicing and escro
 Check out our **[Good First Issues](https://github.com/onahiOMOTI/StarInvoice/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)** or pick any item from the roadmap above and start contributing!
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+## Indexing Events
+
+StarInvoice emits a contract event at every state transition. See [docs/indexing-events.md](./docs/indexing-events.md) for the full event topic structure and TypeScript examples for subscribing via Soroban RPC or building a custom off-chain indexer.
+
+## Related Projects & Resources
+
+### Soroban & Stellar docs
+
+- [Soroban smart contract docs](https://developers.stellar.org/docs/build/smart-contracts/overview) — official guide to writing, testing, and deploying Soroban contracts
+- [Stellar developer docs](https://developers.stellar.org) — full reference for the Stellar network, SDKs, and APIs
+- [Soroban token interface](https://developers.stellar.org/docs/build/smart-contracts/tokens/token-interface) — the standard token interface used by `fund_invoice` and `release_payment`
+- [Soroban RPC `getEvents`](https://developers.stellar.org/docs/data/rpc/api-reference/methods/getEvents) — how to subscribe to contract events (see also [docs/indexing-events.md](./docs/indexing-events.md))
+
+### Example contracts
+
+- [soroban-examples](https://github.com/stellar/soroban-examples) — official Soroban example contracts (token, atomic swap, timelock, etc.)
+- [soroban-token-contract](https://github.com/stellar/rs-soroban-sdk/tree/main/soroban-token-sdk) — reference implementation of the Stellar token interface in Rust
+
+### Tooling
+
+- [Soroban CLI](https://github.com/stellar/stellar-cli) — deploy, invoke, and inspect contracts from the command line
+- [stellar-sdk (JS)](https://github.com/stellar/js-stellar-sdk) — JavaScript/TypeScript SDK used in the indexing examples
+- [Freighter wallet](https://www.freighter.app) — browser extension wallet for Stellar/Soroban dApps
 
 ## Contributing
 
