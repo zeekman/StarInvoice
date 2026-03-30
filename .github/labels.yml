@@ -1,0 +1,47 @@
+- name: bug
+  color: "d73a4a"
+  description: Something isn't working
+
+- name: feature
+  color: "a2eeef"
+  description: New feature request
+
+- name: docs
+  color: "0075ca"
+  description: Improvements or additions to documentation
+
+- name: refactor
+  color: "e4e669"
+  description: Code refactoring with no functional change
+
+- name: test
+  color: "bfd4f2"
+  description: Adding or improving tests
+
+- name: security
+  color: "e11d48"
+  description: Security-related changes or fixes
+
+- name: tooling
+  color: "f9d0c4"
+  description: Build tools, scripts, or developer tooling
+
+- name: good first issue
+  color: "7057ff"
+  description: Good for newcomers
+
+- name: help wanted
+  color: "008672"
+  description: Extra attention is needed
+
+- name: ci
+  color: "0e8a16"
+  description: CI/CD pipeline changes
+
+- name: enhancement
+  color: "84b6eb"
+  description: Improvement to an existing feature
+
+- name: community
+  color: "d4c5f9"
+  description: Community, governance, or contributor experience
